@@ -1,0 +1,48 @@
+@startuml
+class Grafo {
+  - Map<String, Integer> cityToIndex
+  - Map<Integer, String> indexToCity
+  - int[][] adjacencyMatrix
+  - int numNodes
+  - static final int INF
+  + Grafo(int maxNodes)
+  + agregarNodo(String ciudad) : void
+  + agregarArco(String origen, String destino, int peso) : void
+  + eliminarArco(String origen, String destino) : void
+  - expandirMatriz() : void
+  + getAdjacencyMatrix() : int[][]
+  + getNumNodes() : int
+  + getCityName(int index) : String
+  + getCityIndex(String ciudad) : Integer
+  + mostrarMatrizAdyacencia() : void
+}
+
+class Floyd {
+  - static final int INF
+  - int[][] distancias
+  - int[][] next
+  - Grafo grafo
+  + calcularRutas(Grafo grafo) : void
+  + obtenerCamino(String origen, String destino) : ResultadoRuta
+  + encontrarCentro() : String
+}
+
+class ResultadoRuta {
+  - String mensaje
+  - int distancia
+  - List<String> ruta
+  + ResultadoRuta(String mensaje, int distancia, List<String> ruta)
+  + getMensaje() : String
+  + getDistancia() : int
+  + getRuta() : List<String>
+}
+
+class Main {
+  + main(String[] args) : void
+}
+
+Grafo "1" <-- "1" Floyd : usa
+Floyd ..> ResultadoRuta : crea
+Main ..> Grafo : crea
+Main ..> Floyd : crea
+@enduml
