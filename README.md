@@ -1,2 +1,3 @@
-# Floyd
-Proyecto de Centro de Respuesta al Covid-19 implementado en Java y Python.
+Integrantes:
+Pablo Orantes #25563
+Fabiola Garzaro #25504
